@@ -1,104 +1,160 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App Fonseca</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; background: #f2f2f2; padding: 20px; }
-    .pantalla { display: none; }
-    .activa { display: block; }
-    button { padding: 10px; margin: 10px; font-size: 16px; }
-    input { padding: 10px; margin: 10px; width: 200px; }
-    .caja { background: white; padding: 15px; margin: 10px; border-radius: 10px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Fonseca - App Interactiva</title>
+    <style>
+        :root {
+            --rojo: #ce1126;
+            --negro: #000000;
+            --gris: #1a1a1a;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica', Arial, sans-serif;
+            margin: 0;
+            background-color: var(--negro);
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .pantalla { display: none; padding: 20px; min-height: 100vh; }
+        .activa { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .img-box {
+            width: 100%;
+            max-width: 350px;
+            border: 4px solid var(--rojo);
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .btn {
+            background-color: var(--rojo);
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 90%;
+            max-width: 300px;
+            text-transform: uppercase;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-volver { background-color: #444; margin-top: 20px; }
+
+        .card {
+            background: var(--gris);
+            padding: 20px;
+            border-radius: 12px;
+            border-bottom: 4px solid var(--rojo);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { color: var(--rojo); margin-bottom: 10px; }
+        .opcion { background: #333; margin: 5px; padding: 10px; border-radius: 5px; cursor: pointer; }
+        .opcion:hover { background: var(--rojo); }
+    </style>
 </head>
 <body>
 
-  <!-- PANTALLA INICIO -->
-  <div id="inicio" class="pantalla activa">
-    <h2>Bienvenido</h2>
-    <button onclick="ir('bio')">Información</button>
-    <button onclick="ir('niveles')">Preguntas</button>
-    <button onclick="ir('sendero')">Senderos de Fonseca</button>
-    <button onclick="ir('rompecabezas')">Rompecabezas</button>
-  </div>
-
-  <!-- BIOGRAFÍA -->
-  <div id="bio" class="pantalla">
-    <div class="caja">
-      <h3>Biografía</h3>
-      <p>
-        Carlos Fonseca Amador fue un líder revolucionario nicaragüense y fundador del FSLN. Luchó por la justicia social y la libertad en Nicaragua.
-      </p>
+    <div id="menu" class="pantalla activa">
+        <h1>CARLOS FONSECA</h1>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8S5T79zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5" class="img-box" alt="Carlos Fonseca">
+        <div class="card">
+            <button class="btn" onclick="navegar('biografia')">ℹ️ BIOGRAFÍA</button>
+            <button class="btn" onclick="navegar('niveles-trivia')">❓ TRIVIA (3 NIVELES)</button>
+            <button class="btn" onclick="navegar('senderos')">🏔️ SENDEROS HISTÓRICOS</button>
+            <button class="btn" onclick="navegar('rompecabezas')">🧩 ROMPECABEZAS</button>
+        </div>
     </div>
-    <button onclick="ir('inicio')">Volver</button>
-  </div>
 
-  <!-- NIVELES -->
-  <div id="niveles" class="pantalla">
-    <h3>Selecciona nivel</h3>
-    <button onclick="nivel('facil')">Fácil</button>
-    <button onclick="nivel('medio')">Medio</button>
-    <button onclick="nivel('dificil')">Difícil</button>
-    <button onclick="ir('inicio')">Volver</button>
-  </div>
+    <div id="biografia" class="pantalla">
+        <h2>BIOGRAFÍA</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7T9zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5" class="img-box">
+        <div class="card">
+            <p>Carlos Fonseca Amador (Matagalpa, 1936) fue el principal fundador del FSLN. Se le conoce como el "Padre de la Revolución".</p>
+            <p>Rescató los ideales de Sandino y luchó por la educación de los campesinos.</p>
+            <button class="btn btn-volver" onclick="navegar('menu')">VOLVER</button>
+        </div>
+    </div>
 
-  <div id="preguntas" class="pantalla">
-    <h3 id="nivelTitulo"></h3>
-    <p id="pregunta"></p>
-    <div id="respuestas"></div>
-    <button onclick="ir('inicio')">Volver al Menú</button>
-  </div>
+    <div id="niveles-trivia" class="pantalla">
+        <h2>SELECCIONA NIVEL</h2>
+        <div class="card">
+            <button class="btn" onclick="navegar('trivia-facil')">🟢 NIVEL FÁCIL</button>
+            <button class="btn" onclick="navegar('trivia-medio')">🟡 NIVEL MEDIO</button>
+            <button class="btn" onclick="navegar('trivia-dificil')">🔴 NIVEL DIFÍCIL</button>
+            <button class="btn btn-volver" onclick="navegar('menu')">VOLVER</button>
+        </div>
+    </div>
 
-  <!-- SENDERO DE FONSECA -->
-  <div id="sendero" class="pantalla">
-    <h3>Aventura</h3>
-    <p>Estás en la montaña. ¿Qué haces?</p>
-    <button onclick="ir('sendero2')">Avanzar</button>
-    <button onclick="ir('inicio')">Salir</button>
-  </div>
+    <div id="trivia-facil" class="pantalla">
+        <h2>NIVEL FÁCIL</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7T9zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5" class="img-box">
+        <div class="card">
+            <p>¿Qué profesión tenía Carlos Fonseca?</p>
+            <div class="opcion" onclick="alert('¡Correcto!')">Profesor e Intelectual</div>
+            <div class="opcion" onclick="alert('Incorrecto')">Ingeniero Civil</div>
+            <button class="btn btn-volver" onclick="navegar('niveles-trivia')">OTRO NIVEL</button>
+        </div>
+    </div>
 
-  <div id="sendero2" class="pantalla">
-    <p>Encuentras aliados en la montaña.</p>
-    <button onclick="ir('sendero3')">Unirte</button>
-    <button onclick="ir('inicio')">Huir</button>
-  </div>
+    <div id="trivia-medio" class="pantalla">
+        <h2>NIVEL MEDIO</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7T9zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5" class="img-box">
+        <div class="card">
+            <p>¿En qué ciudad de Nicaragua nació?</p>
+            <div class="opcion" onclick="alert('Incorrecto')">León</div>
+            <div class="opcion" onclick="alert('¡Correcto! Matagalpa en 1936')">Matagalpa</div>
+            <button class="btn btn-volver" onclick="navegar('niveles-trivia')">OTRO NIVEL</button>
+        </div>
+    </div>
 
-  <div id="sendero3" class="pantalla">
-    <p>Avanzas en la lucha.</p>
-    <button onclick="ir('inicio')">Volver al Menú</button>
-  </div>
+    <div id="trivia-dificil" class="pantalla">
+        <h2>NIVEL DIFÍCIL</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7T9zX6zW5T79zX6zW5T79zX6zW5T79zX6zW5" class="img-box">
+        <div class="card">
+            <p>¿En qué lugar cayó en combate en 1976?</p>
+            <div class="opcion" onclick="alert('¡Exacto! En la región de Zinica.')">Boca de Piedra, Zinica</div>
+            <div class="opcion" onclick="alert('Incorrecto')">Pancasán</div>
+            <button class="btn btn-volver" onclick="navegar('niveles-trivia')">OTRO NIVEL</button>
+        </div>
+    </div>
 
-  <!-- ROMPECABEZAS -->
-  <div id="rompecabezas" class="pantalla">
-    <h3>Rompecabezas</h3>
-    <p>Ordena la frase correcta:</p>
-    <p id="frase">Carlos Fonseca fue un líder.</p>
-    <button onclick="respuestaR(false)">Fonseca Carlos líder</button>
-    <button onclick="respuestaR(true)">Carlos Fonseca líder</button>
-    <br>
-    <button onclick="ir('inicio')">Volver al Menú</button>
-  </div>
+    <div id="senderos" class="pantalla">
+        <h2>SENDEROS DE FONSECA</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7T9zX6zW5" class="img-box">
+        <div class="card">
+            <p>Estás con Carlos en la montaña. Hay campesinos que no saben leer. ¿Qué haces?</p>
+            <button class="btn" onclick="alert('Has cumplido el mandato: ¡También enséñenles a leer!')">Enseñarles a leer</button>
+            <button class="btn" onclick="alert('La logística es importante para la lucha.')">Repartir suministros</button>
+            <button class="btn btn-volver" onclick="navegar('menu')">VOLVER</button>
+        </div>
+    </div>
 
-  <script>
-    // Función para cambiar de pantallas
-    function ir(pantalla) {
-      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
-      document.getElementById(pantalla).classList.add('activa');
-    }
+    <div id="rompecabezas" class="pantalla">
+        <h2>🧩 COMPLETA LA FRASE</h2>
+        <div class="card">
+            <p>Ordena mentalmente: <strong>"LEER / A / ENSÉÑENLES / TAMBIÉN"</strong></p>
+            <button class="btn" onclick="alert('LA RESPUESTA ES: ¡También enséñenles a leer!')">VER RESPUESTA</button>
+            <button class="btn btn-volver" onclick="navegar('menu')">VOLVER</button>
+        </div>
+    </div>
 
-    // Datos de preguntas
-    let preguntasData = {
-      facil: [
-        ["¿Quién fue Carlos Fonseca?", ["Líder", "Doctor"], 0],
-        ["¿De qué país era?", ["Nicaragua", "México"], 0],
-        ["¿Qué fundó?", ["FSLN", "ONU"], 0],
-        ["¿Luchó por justicia?", ["Sí", "No"], 0],
-        ["¿Es héroe?", ["Sí", "No"], 0]
-      ],
-      medio: [
-        ["¿En qué año murió?", ["1976", "1985"], 0],
-        ["¿Dónde luchó?", ["Montañas", "Mar"], 0],
-        ["¿Fue revolucionario?", ["Sí", "No"], 0],
-        ["¿Defendía justicia?", ["Sí", "No"], 0],
+    <script>
+        function navegar(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
